@@ -1,0 +1,794 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+:root {
+  --primary-color: #5b5ce2;
+  --primary-hover: #4546c8;
+  --bg-color: #f5f6fc;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --text-primary: #17182b;
+  --text-secondary: #777991;
+  --border-color: rgba(91, 92, 226, 0.12);
+  --glass-shadow: 0 10px 35px rgba(35, 38, 90, 0.06);
+  --input-bg: #ffffff;
+  --danger: #ef476f;
+  --danger-hover: #d9365c;
+  --gradient-accent: linear-gradient(135deg, #5b5ce2, #a855f7);
+  --radius: 18px;
+}
+
+[data-theme='dark'] {
+  --primary-color: #9293ff;
+  --primary-hover: #7778ed;
+  --bg-color: #10111e;
+  --card-bg: rgba(27, 29, 49, 0.88);
+  --text-primary: #f4f4ff;
+  --text-secondary: #a0a2bc;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  --input-bg: #191b30;
+  --danger: #ff6685;
+  --danger-hover: #ed4268;
+  --gradient-accent: linear-gradient(135deg, #9293ff, #c084fc);
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='light'] body,
+:root:not([data-theme='dark']) body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09), transparent 45%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.07), transparent 45%);
+  background-attachment: fixed;
+}
+
+[data-theme='dark'] body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(91, 92, 226, 0.13), transparent 45%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.08), transparent 45%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 129, 180, 0.4);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* =========================================
+   GLASS EFFECT
+========================================= */
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 4rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(35, 38, 90, 0.03);
+}
+
+.header h1 {
+  font-weight: 800;
+  font-size: 1.85rem;
+  background: var(--gradient-accent);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* =========================================
+   ICON BUTTONS
+========================================= */
+
+.icon-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0.7rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.icon-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(91, 92, 226, 0.2);
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.btn-primary {
+  background: var(--gradient-accent);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 15px rgba(91, 92, 226, 0.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(91, 92, 226, 0.32);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: auto;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  flex: 1;
+  width: 100%;
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.search-bar {
+  flex: 1;
+  max-width: 430px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 2.8rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+.search-bar input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-bar input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(91, 92, 226, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* =========================================
+   FILTER SELECT
+========================================= */
+
+.controls select {
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+.controls select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(91, 92, 226, 0.12);
+}
+
+/* =========================================
+   STUDENT GRID
+========================================= */
+
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+
+/* =========================================
+   STUDENT CARDS
+========================================= */
+
+.student-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--glass-shadow);
+}
+
+.student-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 45px rgba(91, 92, 226, 0.13);
+}
+
+.student-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gradient-accent);
+  opacity: 0.9;
+}
+
+.student-card img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1.2rem;
+  border: 4px solid var(--bg-color);
+  box-shadow: 0 8px 25px rgba(91, 92, 226, 0.16);
+  transition: transform 0.35s ease;
+}
+
+.student-card:hover img {
+  transform: scale(1.07);
+}
+
+.student-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+}
+
+.student-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 0.7rem;
+}
+
+/* =========================================
+   CGPA BADGE
+========================================= */
+
+.cgpa-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.15rem;
+  background: rgba(91, 92, 226, 0.1);
+  color: var(--primary-color);
+  border: 1px solid rgba(91, 92, 226, 0.15);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+/* =========================================
+   EDIT / DELETE ICONS
+========================================= */
+
+.icon-btn-small {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.student-card:hover .icon-btn-small {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icon-btn-small:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.edit-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 25, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* =========================================
+   MODAL CONTENT
+========================================= */
+
+.modal-content {
+  width: 100%;
+  max-width: 480px;
+  padding: 2.2rem;
+  border-radius: 24px;
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.modal-content h2 {
+  margin-bottom: 1.7rem;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(91, 92, 226, 0.12);
+}
+
+.form-group input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submit-btn {
+  width: 100%;
+  background: var(--gradient-accent);
+  color: white;
+  border: none;
+  padding: 0.95rem;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0.8rem;
+  box-shadow: 0 6px 18px rgba(91, 92, 226, 0.2);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(91, 92, 226, 0.3);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-top: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .header {
+    padding: 1.2rem 2rem;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  .student-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.2rem;
+    flex-direction: row;
+    gap: 0.8rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-actions {
+    gap: 0.6rem;
+  }
+
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .controls select {
+    width: 100%;
+  }
+
+  .icon-btn-small {
+    opacity: 1;
+    transform: none;
+  }
+
+  .student-card {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.9rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .btn-primary {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .student-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .student-card {
+    padding: 1.8rem 1.2rem;
+  }
+
+  .modal-content {
+    padding: 1.6rem 1.2rem;
+    border-radius: 18px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.4rem;
+    padding-right: 2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .footer {
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
